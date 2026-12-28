@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Kleinanzeigen Dark",
+  "version": "1.0.0",
+  "description": "Dark theme for kleinanzeigen.de",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://kleinanzeigen.de/*",
+        "https://*.kleinanzeigen.de/*"
+      ],
+      "css": [
+        "dark.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "kleinanzeigen-dark@anivia.ch"
+    }
+  }
+}

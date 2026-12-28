@@ -1,0 +1,51 @@
+/* Invert the whole page instead of recolouring single elements, so it
+   survives redesigns. White becomes #1a1a1a. */
+@media screen {
+  html {
+    background: #fff !important;
+    filter: invert(0.9) hue-rotate(180deg) !important;
+    scrollbar-color: #666 #1a1a1a; /* the page scrollbar is outside the filter */
+  }
+
+  body {
+    scrollbar-color: auto;
+  }
+
+  /* Chromium draws native dialogs outside the html filter, so they need their own. */
+  @supports not (-moz-appearance: none) {
+    :modal,
+    :popover-open {
+      filter: invert(0.9) hue-rotate(180deg) !important;
+    }
+  }
+
+  /* Firefox includes them and their dimming: white here, so it ends up dark. */
+  @supports (-moz-appearance: none) {
+    :modal::backdrop {
+      background: rgb(255 255 255 / 0.6) !important;
+    }
+  }
+
+  /* Undo it for media, except SVG logos and icons, and for the photo viewer,
+     which is dark already.
+     contrast(1.25) cancels the range lost by invert(0.9). */
+  img:not([src*=".svg"]),
+  video,
+  iframe,
+  [style*="background-image"],
+  #viewad-lightbox {
+    filter: hue-rotate(180deg) contrast(1.25) invert(1) !important;
+  }
+
+  /* Media inside an already restored element must not be flipped again. */
+  :is([style*="background-image"], #viewad-lightbox)
+    :is(img, video, iframe, [style*="background-image"]) {
+    filter: none !important;
+  }
+
+  /* Dimming behind the mobile menu and pop-ups: white here, so it ends up dark. */
+  #mobile-menu-overlay,
+  .mfp-bg {
+    background: rgb(255 255 255 / 0.6) !important;
+  }
+}
